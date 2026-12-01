@@ -59,9 +59,19 @@ export function videoDestination(raw: string): { embed?: string; external?: stri
           ×
         </button>
       } @else {
-        <div class="team-video-art" aria-hidden="true">
-          <img src="media/resq-icon.png" alt="" width="100" height="100" />
-        </div>
+        @if (config.poster) {
+          <img
+            class="video-poster"
+            [src]="config.poster"
+            [alt]="language.t('Vista previa del video: ', 'Video preview: ') + title()"
+            loading="lazy"
+            (click)="play()"
+          />
+        } @else {
+          <div class="team-video-art" aria-hidden="true">
+            <img src="media/resq-icon.png" alt="" width="100" height="100" />
+          </div>
+        }
         @if (destination.embed || destination.external) {
           <button
             class="play"
