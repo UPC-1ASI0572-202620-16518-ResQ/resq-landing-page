@@ -369,6 +369,14 @@ article[id] {
 .video-frame > resq-media {
   height: 100%;
 }
+.video-poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+  border-radius: inherit;
+}
 .play {
   position: absolute;
   top: 58%;

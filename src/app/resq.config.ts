@@ -1,7 +1,7 @@
 export const RESQ_LINKS = {
   segment01: '',
   segment02: '',
-  aboutProductVideo: '',
+  aboutProductVideo: 'https://youtu.be/E9D19_SAaoQ',
   aboutTeamVideo: '',
   contactEmail: 'contacto@resq.com',
   canonicalOrigin: '',
@@ -93,14 +93,19 @@ export const RESQ_SEGMENTS = [
   },
 ] as const;
 export const RESQ_VIDEOS = {
-  product: { url: RESQ_LINKS.aboutProductVideo, provider: 'youtube', duration: '' },
-  team: { url: RESQ_LINKS.aboutTeamVideo, provider: 'youtube', duration: '' },
+  product: {
+    url: RESQ_LINKS.aboutProductVideo,
+    provider: 'youtube',
+    duration: '',
+    poster: 'media/about-the-product-poster.png',
+  },
+  team: { url: RESQ_LINKS.aboutTeamVideo, provider: 'youtube', duration: '', poster: '' },
 };
 export const RESQ_MEDIA: Record<string, string> = {
   'hero-segment-01': 'media/hero-01.png',
   'hero-segment-02': 'media/hero-02.png',
 };
-export const RESQ_PRODUCT_VIDEO = { src: 'media/resq.mp4', poster: '', captions: '' };
+export const RESQ_PRODUCT_VIDEO = { src: '', poster: '', captions: '' };
 export const RESQ_FOOTER = {
   phone: '+51 948 742 332',
   phoneHref: 'tel:+51948742332',
