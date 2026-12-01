@@ -1,7 +1,7 @@
 export const RESQ_LINKS = {
   segment01: '',
   segment02: '',
-  aboutProductVideo: '',
+  aboutProductVideo: 'https://youtu.be/E9D19_SAaoQ',
   aboutTeamVideo: '',
   contactEmail: 'contacto@resq.com',
   canonicalOrigin: '',
