@@ -133,6 +133,24 @@ describe('ResQ', () => {
     expect(hero.slide()).toBe(0);
     hero.ngOnDestroy();
   });
+  it('renders the final product video with localized accessible controls', async () => {
+    const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/');
+    await fixture.whenStable();
+
+    const dom = fixture.nativeElement as HTMLElement;
+    const frame = dom.querySelector<HTMLIFrameElement>('#producto iframe');
+    expect(frame?.getAttribute('src')).toBe('https://www.youtube-nocookie.com/embed/E9D19_SAaoQ');
+    expect(frame?.title).toBe('Video oficial del producto ResQ');
+    expect(frame?.hasAttribute('allowfullscreen')).toBe(true);
+    expect(frame?.tabIndex).toBe(0);
+    expect(dom.querySelector('#producto video')).toBeNull();
+    expect(dom.querySelector('#nosotros iframe')).toBeNull();
+
+    TestBed.inject(LanguageService).set('en');
+    await fixture.whenStable();
+    expect(frame?.title).toBe('Official ResQ product video');
+  });
   it('only embeds validated video providers after configuration', () => {
     expect(videoDestination('')).toEqual({});
     expect(videoDestination('javascript:alert(1)')).toEqual({});

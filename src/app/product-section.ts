@@ -1,10 +1,10 @@
 import { LanguageService } from './language';
 import { Component, inject } from '@angular/core';
-import { RESQ_PRODUCT_VIDEO, RESQ_VIDEOS } from './resq.config';
-import { VideoSection } from './video';
+import { DomSanitizer } from '@angular/platform-browser';
+import { RESQ_LINKS } from './resq.config';
+import { videoDestination } from './video';
 @Component({
   selector: 'resq-product',
-  imports: [VideoSection],
   templateUrl: './product-section.html',
   styleUrl: './product-section.scss',
 })
@@ -14,6 +14,8 @@ export class ProductSection {
     return this.language.text(value);
   }
 
-  readonly video = RESQ_PRODUCT_VIDEO;
-  readonly hostedVideo = RESQ_VIDEOS.product.url;
+  private readonly embedUrl = videoDestination(RESQ_LINKS.aboutProductVideo).embed;
+  readonly videoSource = this.embedUrl
+    ? inject(DomSanitizer).bypassSecurityTrustResourceUrl(this.embedUrl)
+    : null;
 }
