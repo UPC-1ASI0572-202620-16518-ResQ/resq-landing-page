@@ -105,7 +105,6 @@ export const RESQ_MEDIA: Record<string, string> = {
   'hero-segment-01': 'media/hero-01.png',
   'hero-segment-02': 'media/hero-02.png',
 };
-export const RESQ_PRODUCT_VIDEO = { src: '', poster: '', captions: '' };
 export const RESQ_FOOTER = {
   phone: '+51 948 742 332',
   phoneHref: 'tel:+51948742332',

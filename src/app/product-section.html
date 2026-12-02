@@ -25,33 +25,16 @@
     </div>
     <div class="product-media">
       <div class="product-player">
-        @if (video.src) {
-          <video
-            controls
-            playsinline
-            preload="metadata"
-            [src]="video.src"
-            [attr.poster]="video.poster || null"
-            [attr.aria-label]="
-              language.t('Video oficial del producto ResQ', 'Official ResQ product video')
-            "
-          >
-            @if (video.captions) {
-              <track kind="captions" [src]="video.captions" srclang="es" label="Español" default />
-            }
-            {{
-              language.t(
-                'Tu navegador no admite video HTML5.',
-                'Your browser does not support HTML5 video.'
-              )
-            }}
-            <a [href]="video.src">{{
-              language.t('Abrir video oficial de ResQ', 'Open official ResQ video')
-            }}</a
-            >.
-          </video>
-        } @else if (hostedVideo) {
-          <resq-video kind="product" title="About the Product ResQ" />
+        @if (videoSource) {
+          <iframe
+            [src]="videoSource"
+            [title]="language.t('Video oficial del producto ResQ', 'Official ResQ product video')"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="fullscreen; picture-in-picture"
+            allowfullscreen
+            tabindex="0"
+          ></iframe>
         } @else {
           <div class="product-art" aria-hidden="true">
             <img src="media/resq-icon.png" alt="" width="150" height="150" />

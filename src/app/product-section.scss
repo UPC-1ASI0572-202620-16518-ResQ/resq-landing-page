@@ -54,6 +54,8 @@
   min-width: 0;
 }
 .product-player {
+  display: grid;
+  place-items: center;
   aspect-ratio: 16/9;
   background: #091625;
   border: 1px solid #3b6087;
@@ -64,14 +66,14 @@
     0 0 0 5px #2b58800a;
   position: relative;
 }
-.product-player video {
+.product-player iframe {
+  position: static;
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background: #050b12;
+  height: auto;
+  aspect-ratio: 16 / 9;
 }
-.product-player video:focus-visible {
+.product-player iframe:focus-visible {
   outline: 3px solid #9bd3ff;
   outline-offset: -4px;
 }
