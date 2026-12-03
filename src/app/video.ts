@@ -1,4 +1,4 @@
-import { Component, input, inject, signal } from '@angular/core';
+import { Component, computed, input, inject, signal } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { LanguageService } from './language';
 
@@ -44,20 +44,25 @@ export function videoDestination(raw: string): { embed?: string; external?: stri
       [attr.data-video]="kind() === 'product' ? 'about-product' : 'about-team'"
       [attr.data-provider]="config.provider"
     >
-      @if (playing() && destination.embed) {
+      @if ((kind() === 'team' || playing()) && destination.embed) {
         <iframe
-          [src]="trusted"
+          [src]="trusted()"
           [title]="title()"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
           allow="fullscreen; picture-in-picture"
           allowfullscreen
+          tabindex="0"
         ></iframe>
-        <button
-          class="video-close"
-          (click)="playing.set(false)"
-          [attr.aria-label]="language.t('Cerrar video', 'Close video')"
-        >
-          ×
-        </button>
+        @if (kind() !== 'team') {
+          <button
+            class="video-close"
+            (click)="playing.set(false)"
+            [attr.aria-label]="language.t('Cerrar video', 'Close video')"
+          >
+            ×
+          </button>
+        }
       } @else {
         @if (config.poster) {
           <img
@@ -100,9 +105,9 @@ export class VideoSection {
   get destination() {
     return videoDestination(this.config.url);
   }
-  get trusted() {
-    return this.sanitizer.bypassSecurityTrustResourceUrl(this.destination.embed || '');
-  }
+  readonly trusted = computed(() =>
+    this.sanitizer.bypassSecurityTrustResourceUrl(this.destination.embed || ''),
+  );
   play() {
     if (this.destination.embed) this.playing.set(true);
     else if (this.destination.external)

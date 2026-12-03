@@ -2,7 +2,7 @@ export const RESQ_LINKS = {
   segment01: '',
   segment02: '',
   aboutProductVideo: 'https://youtu.be/E9D19_SAaoQ',
-  aboutTeamVideo: '',
+  aboutTeamVideo: 'https://youtu.be/kc_seP1KXJw',
   contactEmail: 'contacto@resq.com',
   canonicalOrigin: '',
 };

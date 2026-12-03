@@ -2550,6 +2550,15 @@ main resq-landing #nosotros .video-frame {
   border-color: #d2e0ef;
   box-shadow: 0 8px 28px #1a477b0a;
 }
+main resq-landing #nosotros .video-frame[data-video='about-team'] {
+  align-self: center;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+main resq-landing #nosotros .video-frame[data-video='about-team'] iframe:focus-visible {
+  outline: 3px solid var(--resq-sky);
+  outline-offset: -3px;
+}
 
 resq-legal .legal .legal-back {
   display: inline-flex;
